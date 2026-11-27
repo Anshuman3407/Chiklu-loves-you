@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Little Something For You</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#7a0a14;--bg2:#3d0509;--ink:#fff1f1;--card:rgba(255,255,255,.1);--lock:#f6f2f2;--lockink:#6b2a33;--accent:#e63950;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lock:#1d0b0e;--lockink:#ffd6da}}
+:root[data-theme="dark"]{--lock:#1d0b0e;--lockink:#ffd6da}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;min-height:100%;background:var(--bg2);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+.script{font-family:'Great Vibes','Brush Script MT',cursive;font-weight:400}
+/* lock */
+#lock{position:fixed;inset:0;z-index:30;background:var(--lock);color:var(--lockink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .8s}
+#lock .heart{font-size:44px;color:var(--accent)}
+#lock p{margin:0;font-size:14px;opacity:.8;text-align:center;padding:0 24px}
+#dots{display:flex;gap:12px;height:14px}
+#dots i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--lockink)}
+#dots i.on{background:var(--lockink)}
+#pad{display:grid;grid-template-columns:repeat(3,68px);gap:14px;margin-top:10px}
+#pad button{height:68px;border-radius:50%;border:1px solid color-mix(in srgb,var(--lockink) 30%,transparent);background:transparent;color:var(--lockink);font-size:24px;font-family:inherit}
+#pad button:active{background:color-mix(in srgb,var(--lockink) 15%,transparent)}
+.shake{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+/* flowers */
+#flowers{position:fixed;inset:0;z-index:20;background:#f4e9e4;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .9s}
+#flowers.show{opacity:1;pointer-events:auto}
+#flowers b{position:absolute;border-radius:50%;transform:translate(-50%,-50%) scale(0);animation:pop .7s forwards}
+@keyframes pop{to{transform:translate(-50%,-50%) scale(1)}}
+#flowers span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(40px,12vw,84px);text-align:center;color:#fff;text-shadow:0 2px 18px rgba(80,0,20,.7);padding:20px;z-index:2}
+/* main */
+#main{display:none;background:radial-gradient(ellipse at top,var(--bg),var(--bg2) 75%);position:relative}
+#main.show{display:block}
+#hearts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#hearts i{position:absolute;bottom:-30px;color:rgba(255,80,100,.35);animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) rotate(20deg)}}
+section{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 20px;text-align:center}
+h2{margin:0 0 24px;font-size:clamp(38px,9vw,64px)}
+.wall{position:relative;width:100%;max-width:520px;display:grid;grid-template-columns:repeat(2,1fr);gap:22px 14px;margin-bottom:26px}
+.pol{background:#fffaf5;padding:8px 8px 30px;border-radius:3px;box-shadow:0 8px 22px rgba(0,0,0,.45);transform:rotate(var(--r));color:#6b2a33;font-family:'Dancing Script',cursive;font-size:17px;opacity:0;translate:0 30px;transition:all .8s}
+.pol.in{opacity:1;translate:0 0}
+.pol .ph{aspect-ratio:1;background:linear-gradient(135deg,#ffb3bd,#e63950);display:flex;align-items:center;justify-content:center;font-size:40px;overflow:hidden}
+.pol img{width:100%;height:100%;object-fit:cover}
+.pol div.c{margin-top:8px}
+.letter{max-width:560px;width:100%;background:var(--card);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(6px);border-radius:16px;padding:28px 24px;text-align:left}
+.letter h3{margin:0 0 14px;font-size:34px;text-align:center}
+#lt{font-family:'Dancing Script','Brush Script MT',cursive;font-size:clamp(20px,4.6vw,26px);line-height:1.5;white-space:pre-wrap;min-height:12em}
+.songs{display:flex;flex-direction:column;gap:12px;width:100%;max-width:460px}
+.song{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:12px;color:inherit;text-decoration:none}
+.song .art{width:54px;height:54px;border-radius:8px;background:linear-gradient(135deg,#ff8a9a,#8a1020);display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+.song b{display:block}.song small{opacity:.75}
+.song .go{margin-left:auto;font-size:13px;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:6px 12px;white-space:nowrap}
+.sub{opacity:.75;font-size:12px;letter-spacing:.25em;text-transform:uppercase;margin:-14px 0 24px}
+.big{font-size:clamp(44px,12vw,92px);line-height:1.1}
+button.again{margin-top:30px;background:transparent;border:1px solid rgba(255,255,255,.5);color:inherit;border-radius:99px;padding:10px 22px;font:inherit}
+.bloom{font-size:clamp(70px,22vw,130px);animation:sway 4s ease-in-out infinite;transform-origin:50% 90%}
+.row{font-size:clamp(28px,8vw,44px);margin-top:26px;letter-spacing:.15em;animation:sway 5s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(5deg) scale(1.06)}}
+.linesec{justify-content:flex-start}
+#lines{display:flex;flex-direction:column;gap:34vh;max-width:560px;padding:10vh 0}
+.line{margin:0;font-size:clamp(30px,7.5vw,46px);line-height:1.3;opacity:0;translate:0 40px;transition:all 1.4s ease;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.line.in{opacity:1;translate:0 0}
+.line:after{content:"\A🌸";white-space:pre;display:block;font-size:.6em;margin-top:10px}
+.garden{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;max-width:520px}
+.garden span{display:inline-block;transform:scale(0);transition:transform .9s cubic-bezier(.3,1.6,.5,1)}
+.garden.in span{transform:scale(1);animation:sway 4s ease-in-out infinite}
+</style>
+</head>
+<body>
+
+<div id="lock">
+  <div class="heart">♥</div>
+  <p id="hint"></p>
+  <div id="dots"></div>
+  <div id="pad"></div>
+</div>
+
+<div id="flowers"><span class="script" id="fl-text"></span></div>
+
+<div id="main">
+  <div id="hearts"></div>
+
+  <section>
+    <div class="bloom">🌹</div>
+    <div class="script" style="font-size:clamp(40px,10vw,68px);line-height:1.2">I love you so much, <span id="pet"></span></div>
+    <div class="row">🌷 🌸 🌺 🌸 🌷</div>
+  </section>
+
+  <section class="linesec">
+    <div id="lines"></div>
+  </section>
+
+  <section>
+    <div class="letter">
+      <h3 class="script" id="l-title"></h3>
+      <div id="lt"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="script">A garden, just for you</h2>
+    <div class="garden" id="garden"></div>
+    <div class="script" style="font-size:clamp(28px,6vw,40px);margin-top:20px">Every petal says I love you.</div>
+  </section>
+
+  <section>
+    <div class="script big" id="final"></div>
+    <button class="again" id="again">Read it again ♥</button>
+  </section>
+</div>
+
+<script>
+/* ============ EDIT THIS PART ============ */
+const CONFIG = {
+  passcode: "143143",                 // 6 digits
+  hint: "Our special number ♥ (hint: 6 digits)",
+  petName: "baby",
+  introText: "Hi my love…",
+  // Beautiful lines, each fades in as she scrolls
+  lines: [
+    "You are the softest, most beautiful thing that ever happened to my heart.",
+    "If I could give you one thing, it would be the ability to see yourself through my eyes.",
+    "Every flower in the world blooms a little brighter when you walk by.",
+    "With you, even silence feels like a love song.",
+    "You are my calm, my chaos, my favorite place to be.",
+    "I would choose you in every lifetime, in every universe, in every season.",
+    "My heart found its home the day it found you.",
+    "You are, and always will be, my favorite hello and my hardest goodbye."
+  ],
+  letterTitle: "My Dearest,",
+  letter: "I am writing this because words sometimes catch in my throat when I look at you, overwhelmed by how much you mean to me.\n\nThank you for every laugh, every quiet moment, and every time you chose me. You make ordinary days feel like my favorite ones.\n\nPlease keep this somewhere safe, and read it on the days you need to remember how loved you are.\n\nForever yours,\n— Chiklu ♥",
+  finalText: "I love you, to the moon and back."
+};
+/* ======================================== */
+
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('#hint').textContent=CONFIG.hint;
+$('#pet').textContent=CONFIG.petName;
+$('#l-title').textContent=CONFIG.letterTitle;
+$('#final').textContent=CONFIG.finalText;
+
+/* keypad */
+const N=CONFIG.passcode.length;let entry="";
+const dots=$('#dots');dots.innerHTML='<i></i>'.repeat(N);
+const pad=$('#pad');
+["1","2","3","4","5","6","7","8","9","","0","⌫"].forEach(k=>{
+  const b=document.createElement('button');b.textContent=k;
+  if(!k)b.style.visibility='hidden';
+  b.onclick=()=>press(k);pad.appendChild(b);
+});
+function paint(){[...dots.children].forEach((d,i)=>d.classList.toggle('on',i<entry.length))}
+function press(k){
+  if(k==="⌫")entry=entry.slice(0,-1);
+  else if(entry.length<N)entry+=k;
+  paint();
+  if(entry.length===N){
+    if(entry===CONFIG.passcode)setTimeout(unlock,250);
+    else{dots.classList.add('shake');setTimeout(()=>{dots.classList.remove('shake');entry="";paint()},450)}
+  }
+}
+addEventListener('keydown',e=>{if($('#lock').style.display!=='none'){if(/^\d$/.test(e.key))press(e.key);if(e.key==='Backspace')press("⌫")}});
+
+/* flower wall */
+function flowers(){
+  const f=$('#flowers');f.querySelectorAll('b').forEach(x=>x.remove());
+  $('#fl-text').textContent=CONFIG.introText;
+  const cols=['#e8505b','#f4a6b8','#fbd1d8','#f6c453','#7aa6e0','#9b7fd1','#f28c4e','#fff','#e07aa0'];
+  const w=innerWidth,h=innerHeight,s=Math.max(46,Math.min(w,h)/7);
+  for(let y=0;y<h+s;y+=s*.72)for(let x=-s/2;x<w+s;x+=s*.72){
+    const el=document.createElement('b'),c=cols[Math.random()*cols.length|0],c2=cols[Math.random()*cols.length|0],z=s*(.85+Math.random()*.4);
+    el.style.cssText=`left:${x+Math.random()*s*.4}px;top:${y+Math.random()*s*.4}px;width:${z}px;height:${z}px;animation-delay:${Math.random()*1.2}s;`+
+    `background:radial-gradient(circle,${c2} 0 18%,${c} 19% 36%,${c2} 37% 52%,${c} 53% 70%,${c2} 71%);box-shadow:0 2px 6px rgba(0,0,0,.25)`;
+    f.appendChild(el);
+  }
+  f.classList.add('show');
+}
+function unlock(){
+  $('#lock').style.opacity=0;setTimeout(()=>$('#lock').style.display='none',800);
+  flowers();
+  setTimeout(()=>{
+    $('#main').classList.add('show');scrollTo(0,0);build();
+    $('#flowers').classList.remove('show');
+  },3200);
+}
+
+/* main content */
+let built=false;
+function build(){
+  if(built)return;built=true;
+  $('#lines').innerHTML=CONFIG.lines.map(t=>`<p class="line script">${esc(t)}</p>`).join('');
+  const fl=['🌹','🌷','🌸','🌺','🌻','💐','🌼','🪻'];
+  $('#garden').innerHTML=Array.from({length:28},(_,i)=>`<span style="animation-delay:${(i*.12).toFixed(2)}s;font-size:${30+Math.random()*30|0}px">${fl[i%fl.length]}</span>`).join('');
+  const hs=$('#hearts');
+  const fe=['♥','🌸','🌹','🌷','♥','🌺','🌼'];
+  for(let i=0;i<34;i++){const h=document.createElement('i');h.textContent=fe[i%fe.length];
+    h.style.cssText=`left:${Math.random()*100}%;font-size:${12+Math.random()*26}px;animation-duration:${9+Math.random()*12}s;animation-delay:-${Math.random()*20}s`;hs.appendChild(h)}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.id==='lt-sec')typeLetter();}}),{threshold:.25});
+  document.querySelectorAll('.line,.garden').forEach(p=>io.observe(p));
+  const sec=$('#lt').closest('section');sec.id='lt-sec';io.observe(sec);
+}
+let typed=false;
+function typeLetter(){
+  if(typed)return;typed=true;
+  const el=$('#lt'),t=CONFIG.letter;let i=0;
+  (function step(){el.textContent=t.slice(0,++i);if(i<t.length)setTimeout(step,38)})();
+}
+$('#again').onclick=()=>{typed=false;$('#lt').textContent='';scrollTo({top:0,behavior:'smooth'})};
+</script>
+</body>
+</html>
